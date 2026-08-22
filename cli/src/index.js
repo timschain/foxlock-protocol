@@ -21,6 +21,7 @@ import { escrowCommands } from "./commands/escrow.js";
 import { milestoneCommands } from "./commands/milestone.js";
 import { reputationCommands } from "./commands/reputation.js";
 import { networkCommands } from "./commands/network.js";
+import { stellarWrapCommands } from "./commands/stellar-wrap.js";
 
 const program = new Command();
 
@@ -37,6 +38,7 @@ escrowCommands(program);
 milestoneCommands(program);
 reputationCommands(program);
 networkCommands(program);
+stellarWrapCommands(program);
 
 program.addHelpText("after", `
 ${chalk.yellow("Examples:")}
@@ -66,16 +68,23 @@ ${chalk.yellow("Examples:")}
   ${chalk.dim("# Get contributor reputation")}
   ${chalk.cyan("$ foxlock reputation get --address G...")}
 
+${chalk.bold("stellar-cli wrapper (requires: cargo install --locked stellar-cli):")}
+  ${chalk.cyan("$ foxlock stellar create-escrow --contributor G... --arbitrator G... --token C... --deadline 12345 --description 'My project' --milestones '[{\"title\":\"Design\",\"amount\":\"5000000\"}]' --source my-key")}
+  ${chalk.cyan("$ foxlock stellar submit-milestone --escrow 1 --index 0 --proof ipfs://Qm... --source my-key")}
+  ${chalk.cyan("$ foxlock stellar approve-milestone --escrow 1 --index 0 --source my-key")}
+  ${chalk.cyan("$ foxlock stellar check-balance --escrow 1")}
+
 ${chalk.yellow("Environment Variables:")}
   STELLAR_NETWORK            testnet | mainnet  ${chalk.gray("(default: testnet)")}
   STELLAR_RPC_URL            Soroban RPC endpoint
-  STELLAR_OPERATOR_SECRET    Secret key for signing transactions (S...)
+  STELLAR_OPERATOR_SECRET    Secret key for signing transactions (S...) — SDK commands
+  STELLAR_SOURCE_KEY         Named key or secret for stellar-cli wrapper commands
   ESCROW_CONTRACT_ID         Deployed escrow contract ID
   REPUTATION_CONTRACT_ID     Deployed reputation contract ID
 
 ${chalk.yellow("Deployed Contracts (Testnet):")}
   Escrow      CCQ7CUG4NZ6QSAG62OMCVYWXVPXJMBJF2WCA6WJRBZ3YOQ4K2DWN5RHV
-  Reputation  CD2VIBP7TYVGW6NRFIM4WKUQDNUIIT2UB66CPF7K77DOO2WOMO4KB7U4
+  Reputation  CD2VIBP7TYVGW6NRFIM4WKUQDNUIIT2UB66CPF7K77DOO2WKW4KB7U4
 
 ${chalk.yellow("Docs:")}
   https://github.com/vaultfox-protocol/foxlock-protocol
