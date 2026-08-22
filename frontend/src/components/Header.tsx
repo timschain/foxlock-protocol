@@ -47,10 +47,10 @@ export function Header() {
             Create
           </Link>
           <Link
-            href="/leaderboard"
+            href="/dashboard"
             className="hover:text-white transition-colors"
           >
-            Leaderboard
+            Dashboard
           </Link>
           <Link
             href="/reputation"
